@@ -11,7 +11,7 @@ declare(strict_types=1);
  * ueberein, wurde nur eine der zwei Dateien hochgeladen (oder der Browser zeigt
  * noch die alte Oberflaeche) - die Anwendung sagt das dann oben auf der Seite.
  */
-const VERSION = '2026-10-24.4';
+const VERSION = '2026-12-07';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -1614,15 +1614,31 @@ case 'state': {
   $st = $pdo->prepare("SELECT * FROM " . t('absences') . " WHERE bis >= ? AND von <= ? ORDER BY von");
   $st->execute(["$jahr-01-01", "$jahr-12-31"]);
   $abs = $st->fetchAll();
-  foreach ($abs as &$x) {
-    $x['tage'] = (float)$x['tage'];
-    $x['halbtag'] = (int)$x['halbtag'];
-    $x['kalendertage'] = (int)$x['kalendertage'];
-    $x['nachweis'] = (int)$x['nachweis'];
-    $x['mail_am'] = (string)($x['mail_am'] ?? '');
-    unset($x['mail_fehler'], $x['mail_versuch'], $x['mail_versuche']);
-  }
-  unset($x);
+  // Rand: die Tage kurz vor dem 1. Januar und kurz nach dem 31. Dezember. Die Wochenansicht
+  // zeigt in der Woche um den Jahreswechsel Tage aus beiden Jahren - sie braucht deren
+  // Eintraege, ohne dass sie in Listen, Konten oder "Meine Eintraege" auftauchen.
+  $randVon1 = date('Y-m-d', strtotime("$jahr-01-01 -7 days"));
+  $randBis2 = date('Y-m-d', strtotime("$jahr-12-31 +7 days"));
+  $st = $pdo->prepare("SELECT * FROM " . t('absences') . "
+                       WHERE ((bis >= ? AND von <= ?) OR (bis >= ? AND von <= ?))
+                       AND NOT (bis >= ? AND von <= ?) ORDER BY von");
+  $st->execute([$randVon1, ($jahr - 1) . '-12-31', ($jahr + 1) . '-01-01', $randBis2,
+                "$jahr-01-01", "$jahr-12-31"]);
+  $rand = $st->fetchAll();
+  $aufbereiten = function (array $liste): array {
+    foreach ($liste as &$x) {
+      $x['tage'] = (float)$x['tage'];
+      $x['halbtag'] = (int)$x['halbtag'];
+      $x['kalendertage'] = (int)$x['kalendertage'];
+      $x['nachweis'] = (int)$x['nachweis'];
+      $x['mail_am'] = (string)($x['mail_am'] ?? '');
+      unset($x['mail_fehler'], $x['mail_versuch'], $x['mail_versuche']);
+    }
+    unset($x);
+    return $liste;
+  };
+  $abs = $aufbereiten($abs);
+  $rand = $aufbereiten($rand);
   $bl = setting('bundesland', 'HH') ?? 'HH';
   $istL   = istLeitung();
   $eigene = eigeneStaffId();
@@ -1630,22 +1646,34 @@ case 'state': {
   // 'alle': von anderen sind alle Arten sichtbar.
   $sicht = setting('mitarbeiter_sicht', 'urlaub');
 
-  if (!$istL) {
+  // Was eine Mitarbeiterin von Kolleginnen sehen darf. Eigene Eintraege sieht sie immer.
+  $fuerMitarbeiterin = function (array $liste) use ($eigene, $sicht): array {
     $gefiltert = [];
-    foreach ($abs as $x) {
+    foreach ($liste as $x) {
       if ($x['staff_id'] === $eigene) { $gefiltert[] = $x; continue; }
+      // Abgelehnt oder zurueckgezogen findet nicht statt - nie anzeigen
+      if (in_array($x['status'], ['abgelehnt', 'storniert'], true)) continue;
       // Fremde Eintraege: nie Notizen, nie Nachweise
       $x['notiz'] = '';
       $x['nachweis'] = 0;
       if ($sicht === 'alle') { $gefiltert[] = $x; continue; }
-      // Nur genehmigter Urlaub und Praxisschliessungen sind fuer die Planung sichtbar
-      if (in_array($x['typ'], ['urlaub', 'geschlossen'], true)
-          && in_array($x['status'], ['genehmigt', 'gemeldet'], true)) {
+      // Urlaub - auch beantragter, damit das Team sich abstimmen kann - und Praxisschliessungen
+      if ($x['typ'] === 'urlaub' && in_array($x['status'], ['genehmigt', 'gemeldet', 'beantragt'], true)) {
+        $gefiltert[] = $x;
+      } elseif ($x['typ'] === 'geschlossen' && in_array($x['status'], ['genehmigt', 'gemeldet'], true)) {
         $gefiltert[] = $x;
       }
     }
-    $abs = $gefiltert;
+    return $gefiltert;
+  };
+  if (!$istL) {
+    $abs = $fuerMitarbeiterin($abs);
+    $rand = $fuerMitarbeiterin($rand);
   }
+  // Feiertage der Randtage aus dem Vor- und Folgejahr
+  $feierRand = [];
+  foreach (feiertage($jahr - 1, $bl) as $d => $n) if ($d >= $randVon1) $feierRand[$d] = $n;
+  foreach (feiertage($jahr + 1, $bl) as $d => $n) if ($d <= $randBis2) $feierRand[$d] = $n;
 
   $kt = konten($jahr);
   if (!$istL) $kt = isset($kt[$eigene]) ? [$eigene => $kt[$eigene]] : [];
@@ -1723,6 +1751,8 @@ case 'state': {
     'staff' => $staff,
     'absences' => $abs,
     'feiertage' => feiertage($jahr, $bl),
+    'feiertage_rand' => $feierRand,
+    'absences_rand' => $rand,
     'feiertage_hinweise' => feiertageHinweise($bl),
     'konten' => $kt,
     'dateien' => array_values(array_filter(dateienFuer(), function ($f) use ($istL, $eigene) {

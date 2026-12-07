@@ -93,10 +93,56 @@ table.plan thead th.ft{background:var(--ft);color:#9a6b1d}
 table.plan thead th.ft::after{content:'\2022';display:block;font-size:0.8rem;line-height:0.5;margin-top:1px}
 td.d .mark{position:absolute;inset:2px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.55rem;font-weight:700}
 td.d .mark.half{clip-path:polygon(0 0,100% 0,0 100%)}
-td.d .mark.offen{opacity:0.55;box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 4px currentColor}
+/* Beantragt, noch nicht genehmigt: gestrichelter Rahmen in der Farbe der Art, innen hell */
+td.d .mark.offen{background:#fff !important;border:2px dashed var(--c);color:var(--c);box-sizing:border-box}
+table.plan.jahr td.d .mark.offen{border-width:1px}
 tr.sum td{height:24px;font-size:0.58rem;color:var(--mut);text-align:center;font-weight:700;background:#f4f8f5}
 tr.sum td.low{background:#fee2e2;color:var(--bad)}
 .mon-head th{font-size:0.58rem;color:var(--accent);background:#fff;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--line)}
+/* ---- Wochenansicht ---- */
+.wochenkopf{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wochenkopf .btn{margin:0;min-width:46px;font-size:1.05rem;padding:7px 12px}
+.wochenkopf .wt{flex:1;text-align:center;line-height:1.25}
+.wochenkopf .wt b{display:block;font-size:1.05rem}
+.wochenkopf .wt span{font-size:0.78rem;color:var(--mut)}
+table.plan.woche thead th{font-size:0.68rem;padding:6px 0}
+table.plan.woche thead th .tz{font-size:0.95rem;font-weight:800;color:var(--ink)}
+table.plan.woche thead th.we .tz{color:#7b8794}
+table.plan.woche thead th.ft .tz{color:#9a6b1d}
+table.plan.woche thead th.today .tz{color:var(--accent)}
+table.plan.woche td.d .mark{font-size:0.8rem;inset:3px;border-radius:6px}
+table.plan.woche td.d .mark .l{display:none}
+@media (min-width:640px){
+  table.plan.woche td.d .mark{font-size:0.7rem;padding:0 3px;text-align:center;line-height:1.15}
+  table.plan.woche td.d .mark .k{display:none}
+  table.plan.woche td.d .mark .l{display:inline}
+}
+@media (max-width:639px){ table.plan.woche{--namew:96px} table.plan.woche th.nm{padding:8px 7px;font-size:0.74rem} }
+.wochenliste{margin-top:14px}
+.wl{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
+.wl .wlt{flex:0 0 68px;font-size:0.76rem;font-weight:700;color:var(--ink);padding-top:5px}
+.wl > div{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.wlf{font-size:0.74rem;background:var(--ft);color:#7a551a;border-radius:20px;padding:4px 10px}
+.wle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+  border-radius:20px;padding:4px 11px;font-size:0.78rem;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.wle i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.wle .wn{color:var(--ink)}
+.wle .wn span{color:var(--mut)}
+.wle b{color:var(--ink);font-weight:700}
+/* ---- Handy: Zeile "Zu erledigen" ueber dem Kalender ---- */
+.aufgaben{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;
+  background:#fff7e6;border:1px solid #f3dfb5;border-radius:12px;padding:10px 13px;margin-bottom:12px;
+  font-size:0.8rem;color:#7a551a;cursor:pointer}
+.aufgaben span{flex:1;line-height:1.45}
+.aufgaben i{font-style:normal;font-weight:700;white-space:nowrap}
+@media (max-width:639px){
+  .seg button{padding:9px 13px}
+  .fab{width:56px;height:56px;padding:0;border-radius:50%;font-size:0;right:14px}
+  .fab::before{content:'+';font-size:2rem;line-height:1;font-weight:400}
+  .plan-karte{padding:12px 10px}
+  .top .sub{display:none}
+  .tab{padding:12px 13px;font-size:0.86rem}
+}
 /* ---- Grosser Knopf unten rechts ---- */
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
   background:var(--accent);color:#fff;border:none;border-radius:30px;padding:15px 22px;
@@ -265,6 +311,7 @@ table.fz tr.gesamt td{font-weight:700;border-top:2px solid var(--line)}
 .chp i{font-style:normal;font-size:0.6rem;opacity:0.7}
 .person .pz b.neg{color:var(--bad)}
 @media (max-width:520px){
+  .antrag .t{flex-basis:calc(100% - 22px)}
   .person{padding:14px}
   .person .pz b{font-size:1.28rem}
   table.fz td.n{width:64px;padding-right:6px}
@@ -335,7 +382,7 @@ var TY = {};                        // typ-key -> definition
 var MSG = null;
 
 /** Stand dieser Datei - muss zu dem in api.php passen (siehe versionsHinweis). */
-var VERSION = '2026-10-24.4';
+var VERSION = '2026-12-07';
 var WTAG = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 var MNAME = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 var MKURZ = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -456,13 +503,17 @@ function buildIndex(){
   HATDATEI = {};
   (S.dateien||[]).forEach(function(f){ HATDATEI[f.absence_id] = (HATDATEI[f.absence_id]||0) + 1; });
   (S.staff||[]).forEach(function(m){ IDX[m.id] = {}; });
-  (S.absences||[]).forEach(function(a){
+  // absences_rand: Eintraege kurz vor dem 1.1. und kurz nach dem 31.12. - nur fuer die
+  // Wochenansicht um den Jahreswechsel, sie tauchen in keiner Liste auf
+  (S.absences||[]).concat(S.absences_rand||[]).forEach(function(a){
     if(a.status==='abgelehnt' || a.status==='storniert') return;
     if(!IDX[a.staff_id]) return;
     var d = new Date(a.von+'T12:00:00'), e = new Date(a.bis+'T12:00:00');
     while(d <= e){ IDX[a.staff_id][iso(d)] = a; d.setDate(d.getDate()+1); }
   });
 }
+/** Feiertagsname eines Tages - auch fuer die Randtage aus dem Vor- und Folgejahr. */
+function ftName(datum){ return (S.feiertage && S.feiertage[datum]) || (S.feiertage_rand && S.feiertage_rand[datum]) || ''; }
 function aktiveStaff(){ return (S.staff||[]).filter(function(m){ return m.aktiv; }); }
 
 // ------------------------------------------------------------------ Rendern
@@ -500,12 +551,44 @@ function render(){
   else                     h += viewEinst();
   h += '</div>';
   if((VIEW === 'plan' || VIEW === 'konten') && S.leitung){
-    h += '<button class="fab noprint" onclick="openEintrag({})">+ '
+    h += '<button class="fab noprint" aria-label="Neuer Eintrag" onclick="openEintrag({})">+ '
        + (S.leitung ? 'Eintrag' : 'Urlaub beantragen') + '</button>';
   }
   h += '</div>';
   el('root').innerHTML = h;
   rasterAnpassen();
+  heuteInSicht();
+  wischenFuerWoche();
+}
+/**
+ * Monat und Jahr sind auf Handy und Tablet breiter als der Bildschirm: dann so weit
+ * rollen, dass der heutige Tag zu sehen ist, statt immer am Monatsanfang zu stehen.
+ */
+function heuteInSicht(){
+  if(VIEW !== 'plan' || PLANART === 'woche' || window.innerWidth >= 900) return;
+  var box = document.querySelector('.scroll');
+  if(!box || box.scrollWidth <= box.clientWidth) return;
+  var z = box.querySelector('td.d.today');
+  if(!z) return;
+  var nm = box.querySelector('th.nm');
+  box.scrollLeft = Math.max(0, z.offsetLeft - (nm ? nm.offsetWidth : 0) - 3 * z.offsetWidth);
+}
+/** Wochenansicht: nach links oder rechts wischen blaettert die Woche. */
+function wischenFuerWoche(){
+  var box = document.querySelector('.woche-wisch');
+  if(!box) return;
+  var x0 = 0, y0 = 0, aktiv = false;
+  box.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1){ aktiv = false; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; aktiv = true;
+  }, {passive:true});
+  box.addEventListener('touchend', function(e){
+    if(!aktiv) return;
+    aktiv = false;
+    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    // Nur eine deutlich waagerechte Bewegung - senkrechtes Scrollen bleibt unberuehrt
+    if(Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) wocheWechsel(dx < 0 ? 1 : -1);
+  }, {passive:true});
 }
 function setView(v){ VIEW = v; MSG = null; render(); window.scrollTo(0,0); }
 
@@ -578,11 +661,12 @@ function zelle(m, datum, klass){
     var zaehltNicht = /(^| )(we|ft|frei|ausserhalb)( |$)/.test(klass);
     var blass = zaehltNicht ? ';opacity:0.32' : '';
     var offen = (a.status === 'beantragt') ? ' offen' : '';
-    inner = '<span class="mark'+(a.halbtag?' half':'')+offen+'" style="background:'+t.farbe+blass+'">'
+    inner = '<span class="mark'+(a.halbtag?' half':'')+offen+'" style="background:'+t.farbe+';--c:'+t.farbe+blass+'">'
           + (a.halbtag?'':kurz) +'</span>'
           + (HATDATEI[a.id] ? '<span class="klammer" title="Nachweis vorhanden"></span>' : '');
   }
-  var titel = a ? (TY[a.typ]?TY[a.typ].label:a.typ)+' · '+dmy(a.von)+'–'+dmy(a.bis)+(a.notiz?' · '+a.notiz:'') : dmy(datum);
+  var titel = a ? (TY[a.typ]?TY[a.typ].label:a.typ)+(a.status === 'beantragt' ? ' (beantragt)' : '')
+                 + ' · '+dmy(a.von)+'–'+dmy(a.bis)+(a.notiz?' · '+a.notiz:'') : dmy(datum);
   return '<td class="d '+klass+'" title="'+esc(titel)+'" onclick="zelleKlick(\''+m.id+'\',\''+datum+'\')">'+inner+'</td>';
 }
 function zelleKlick(staffId, datum){
@@ -598,7 +682,7 @@ function musterKlass(m, d, datum){
   // das gilt auch an Wochenenden und Feiertagen
   if(m.eintritt && datum < m.eintritt) return ' ausserhalb';
   if(m.austritt && datum > m.austritt) return ' ausserhalb';
-  if(S.feiertage[datum] || wd>=5) return '';
+  if(ftName(datum) || wd>=5) return '';
   var mu = String(m.muster||'1,1,1,1,1,0,0').split(',').map(Number);
   if(!mu[wd]) return ' frei';
   if(mu[wd] === 0.5) return ' halbfrei';
@@ -608,7 +692,7 @@ function tagKlass(d, datum){
   var k = [];
   var wd = (d.getDay()+6)%7;
   if(wd>=5) k.push('we');
-  if(S.feiertage[datum]) k.push('ft');
+  if(ftName(datum)) k.push('ft');
   if(datum===S.heute) k.push('today');
   return k.join(' ');
 }
@@ -625,6 +709,8 @@ function legende(){
     + '<span class="lg"><i style="background:repeating-linear-gradient(135deg,#f3f4f6,#f3f4f6 2px,#e2e5e9 2px,#e2e5e9 4px);'
     +   'border:1px solid var(--line)"></i>vor Eintritt / nach Austritt</span>'
     + '<span class="lg"><i style="background:var(--accent);opacity:0.32"></i>blass = zählt nicht mit</span>'
+    + '<span class="lg"><i style="background:#fff;border:2px dashed var(--accent);box-sizing:border-box"></i>'
+    +   'gestrichelt = beantragt, noch nicht genehmigt</span>'
     + '</div>';
 }
 
@@ -643,20 +729,197 @@ function feiertageDesMonats(){
 }
 
 // ------------------------------------------------------------------ Ansicht: Kalender
-var PLANART = 'monat';   // 'monat' oder 'jahr'
-function setPlanart(a){ PLANART = a; render(); }
+/** Schmale Bildschirme (Handy): Wochenansicht als Vorgabe, Kalender vor den Karten. */
+function istHandy(){ return window.innerWidth < 640; }
+/** Zuletzt gewaehlte Ansicht dieses Geraets - nur eine Bequemlichkeit, darf fehlen. */
+function gespeichertePlanart(){
+  try { var a = localStorage.getItem('praxisKalender.planart'); return /^(woche|monat|jahr)$/.test(a||'') ? a : ''; }
+  catch(e){ return ''; }
+}
+var PLANART = gespeichertePlanart() || (istHandy() ? 'woche' : 'monat');   // 'woche', 'monat' oder 'jahr'
+function setPlanart(a){
+  PLANART = a;
+  try { localStorage.setItem('praxisKalender.planart', a); } catch(e){}
+  if(a === 'woche') wocheZumMonat();
+  render();
+}
 
 function viewPlan(){
   var h = heuteStreifen();
-  if(S.leitung){ h += meldungenKarte(); h += doppelteKarte(); h += antraegeKarte(); h += krankmeldungenKarte(); h += fehlendeNachweise(); }
-  h += '<div style="display:flex;gap:9px;align-items:center;margin-bottom:12px" class="noprint">'
+  var karten = '';
+  if(S.leitung){ karten = meldungenKarte() + doppelteKarte() + antraegeKarte() + krankmeldungenKarte() + fehlendeNachweise(); }
+  // Auf dem Handy zuerst der Kalender; was zu erledigen ist, steht als eine Zeile oben
+  var handy = istHandy();
+  if(!handy) h += karten;
+  else if(karten) h += aufgabenZeile();
+  h += '<div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px" class="noprint">'
      + '<div class="seg">'
+     +   '<button class="'+(PLANART==='woche'?'on':'')+'" onclick="setPlanart(\'woche\')">Woche</button>'
      +   '<button class="'+(PLANART==='monat'?'on':'')+'" onclick="setPlanart(\'monat\')">Monat</button>'
-     +   '<button class="'+(PLANART==='jahr'?'on':'')+'" onclick="setPlanart(\'jahr\')">Ganzes Jahr</button>'
+     +   '<button class="'+(PLANART==='jahr'?'on':'')+'" onclick="setPlanart(\'jahr\')">Jahr</button>'
      + '</div>'
      + '<div style="flex:1"></div>'
      + '<button class="btn small ghost" onclick="window.print()">Drucken</button></div>';
-  h += (PLANART === 'monat') ? viewMonat() : viewJahr();
+  h += (PLANART === 'woche') ? viewWoche() : (PLANART === 'monat' ? viewMonat() : viewJahr());
+  if(handy && karten) h += '<div id="aufgaben">'+karten+'</div>';
+  return h;
+}
+/** Handy: kurze Zeile mit dem, was die Leitung erledigen sollte - springt zu den Karten unten. */
+function aufgabenZeile(){
+  var teile = [];
+  var antraege = S.absences.filter(function(a){ return a.status === 'beantragt'; }).length;
+  var krank = S.absences.filter(function(a){ return a.status === 'gemeldet'; }).length;
+  if((S.mail_wartend||[]).length) teile.push('<b>'+S.mail_wartend.length+'</b> nicht gemeldet');
+  if(antraege) teile.push('<b>'+antraege+'</b> '+(antraege === 1 ? 'Antrag' : 'Anträge'));
+  if(krank) teile.push('<b>'+krank+'</b> '+(krank === 1 ? 'Krankmeldung' : 'Krankmeldungen'));
+  if((S.doppelte||[]).length) teile.push('doppelte Einträge');
+  if(fehlendeNachweise()) teile.push('Nachweise fehlen');
+  return '<button type="button" class="aufgaben noprint" onclick="el(\'aufgaben\').scrollIntoView({behavior:\'smooth\'})">'
+    + '<span>Zu erledigen: '+teile.join(' · ')+'</span><i>ansehen ↓</i></button>';
+}
+
+// ------------------------------------------------------------------ Ansicht: Woche
+var WOCHE = '';           // Montag der angezeigten Woche (JJJJ-MM-TT)
+function datumAus(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function plusTage(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()+n); return x; }
+function montagVon(d){ return plusTage(d, -((d.getDay()+6)%7)); }
+/** Kalenderwoche nach ISO 8601 (Woche mit dem ersten Donnerstag ist KW 1). */
+function kw(d){
+  var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 86400000 + 1) / 7);
+}
+/** Woche passend zum gewaehlten Monat: die heutige, wenn sie darin liegt, sonst die mit dem 1. */
+function wocheZumMonat(){
+  var heute = datumAus(S.heute);
+  WOCHE = iso(montagVon((heute.getFullYear() === JAHR && heute.getMonth() === MONAT) ? heute : new Date(JAHR, MONAT, 1)));
+}
+/** n = -1 / +1 blaettert, 0 springt zur aktuellen Woche. Das Jahr folgt dem Donnerstag der Woche. */
+function wocheWechsel(n){
+  WOCHE = iso(n === 0 ? montagVon(datumAus(S.heute)) : plusTage(datumAus(WOCHE), 7*n));
+  var donnerstag = plusTage(datumAus(WOCHE), 3);
+  MONAT = donnerstag.getMonth();
+  if(donnerstag.getFullYear() !== JAHR){ JAHR = donnerstag.getFullYear(); return load(); }
+  render();
+}
+function ttmm(d){ return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'; }
+
+function viewWoche(){
+  var staff = aktiveStaff();
+  // Nach einem Jahreswechsel ueber die Pfeile oben: Woche im neuen Jahr waehlen
+  if(!WOCHE || (datumAus(WOCHE).getFullYear() !== JAHR && plusTage(datumAus(WOCHE), 6).getFullYear() !== JAHR)) wocheZumMonat();
+  var mo = datumAus(WOCHE), so = plusTage(mo, 6), tage = [];
+  for(var i = 0; i < 7; i++) tage.push(plusTage(mo, i));
+  var dieseWoche = iso(montagVon(datumAus(S.heute))) === WOCHE;
+
+  var h = '<div class="card plan-karte">'
+    + '<div class="wochenkopf">'
+    +   '<button class="btn small ghost" onclick="wocheWechsel(-1)" aria-label="Vorherige Woche">&#8249;</button>'
+    +   '<div class="wt"><b>KW '+kw(mo)+'</b><span>'+ttmm(mo)+' – '+ttmm(so)+so.getFullYear()+'</span></div>'
+    +   '<button class="btn small ghost" onclick="wocheWechsel(1)" aria-label="Nächste Woche">&#8250;</button>'
+    + '</div>'
+    + (dieseWoche ? '' : '<div class="noprint" style="text-align:center;margin:-4px 0 10px">'
+        + '<button class="btn small ghost" style="margin:0" onclick="wocheWechsel(0)">Zur aktuellen Woche</button></div>');
+  if(!staff.length) return h + '<p class="muted">Noch keine Mitarbeiterinnen angelegt. Im Reiter <b>Team</b> anlegen.</p></div>';
+
+  var kopf = '<tr><th class="nm">Mitarbeiter</th>';
+  tage.forEach(function(d){
+    var dk = iso(d), kl = tagKlass(d, dk);
+    kopf += '<th'+(kl ? ' class="'+kl+'"' : '')+(ftName(dk) ? ' title="'+esc(ftName(dk))+'"' : '')+'>'
+         +  WTAG[(d.getDay()+6)%7]+'<br><span class="tz">'+d.getDate()+'</span></th>';
+  });
+  kopf += '</tr>';
+
+  var body = '', arten = {}, offen = false;
+  staff.forEach(function(m){
+    body += '<tr><th class="nm"><span class="dot" style="display:inline-block;background:'+esc(m.farbe)+'"></span> '+esc(m.name)+'</th>';
+    tage.forEach(function(d){
+      var dk = iso(d), a = IDX[m.id] && IDX[m.id][dk];
+      if(a){ arten[a.typ] = 1; if(a.status === 'beantragt') offen = true; }
+      body += zelleWoche(m, dk, tagKlass(d, dk) + musterKlass(m, d, dk));
+    });
+    body += '</tr>';
+  });
+  var sum = '<tr class="sum"><td class="nm" style="position:sticky;left:0;background:#fafbfc;text-align:left;padding-left:10px">anwesend</td>';
+  tage.forEach(function(d){
+    var datum = iso(d), wd = (d.getDay()+6)%7;
+    if(wd >= 5 || ftName(datum)){ sum += '<td>–</td>'; return; }
+    var da = 0, soll = 0;
+    staff.forEach(function(m){
+      var muster = String(m.muster||'1,1,1,1,1,0,0').split(',').map(Number);
+      if(!muster[wd]) return;
+      if(m.eintritt && datum < m.eintritt) return;
+      if(m.austritt && datum > m.austritt) return;
+      soll++;
+      if(!(IDX[m.id] && IDX[m.id][datum])) da++;
+    });
+    sum += '<td class="'+(soll > 0 && da === 0 ? 'low' : '')+'">'+da+'/'+soll+'</td>';
+  });
+  sum += '</tr>';
+
+  h += '<div class="scroll woche-wisch"><table class="plan woche" data-tage="7" data-min="30" data-rowh="46">'
+     + '<thead>'+kopf+'</thead><tbody>'+body+sum+'</tbody></table></div>';
+  h += wochenListe(staff, tage);
+  h += legendeKurz(arten, offen);
+  h += '<p class="muted noprint" style="margin-top:9px">Wischen nach links oder rechts blättert die Woche. '
+     + 'Auf ein Feld tippen legt einen Eintrag an oder öffnet einen vorhandenen.</p>';
+  return h + '</div>';
+}
+/** Zelle der Wochenansicht: auf dem Handy der Anfangsbuchstabe, auf breiten Schirmen die Art. */
+function zelleWoche(m, datum, klass){
+  var a = IDX[m.id] && IDX[m.id][datum];
+  var inner = '';
+  if(a){
+    var t = TY[a.typ] || {farbe:'#888', label:a.typ};
+    var zaehltNicht = /(^| )(we|ft|frei|ausserhalb)( |$)/.test(klass);
+    inner = '<span class="mark'+(a.halbtag ? ' half' : '')+(a.status === 'beantragt' ? ' offen' : '')+'" '
+          + 'style="background:'+t.farbe+';--c:'+t.farbe+(zaehltNicht ? ';opacity:0.32' : '')+'">'
+          + (a.halbtag ? '' : '<span class="k">'+esc(t.label.substr(0,1).toUpperCase())+'</span>'
+                            + '<span class="l">'+esc(t.label)+'</span>')+'</span>'
+          + (HATDATEI[a.id] ? '<span class="klammer" title="Nachweis vorhanden"></span>' : '');
+  }
+  var titel = a ? (TY[a.typ] ? TY[a.typ].label : a.typ)+(a.status === 'beantragt' ? ' (beantragt)' : '')
+                 + ' · '+dmy(a.von)+'–'+dmy(a.bis) : dmy(datum);
+  return '<td class="d '+klass+'" title="'+esc(titel)+'" onclick="zelleKlick(\''+m.id+'\',\''+datum+'\')">'+inner+'</td>';
+}
+/** Wer fehlt an welchem Tag - im Klartext, ohne Farben entziffern zu muessen. */
+function wochenListe(staff, tage){
+  var zeilen = '';
+  tage.forEach(function(d){
+    var dk = iso(d), wd = (d.getDay()+6)%7, eintraege = [], zu = false;
+    staff.forEach(function(m){
+      var a = IDX[m.id] && IDX[m.id][dk];
+      if(!a) return;
+      if(a.typ === 'geschlossen'){ zu = true; return; }
+      // Nur Tage, an denen die Person sonst arbeiten wuerde
+      if(wd >= 5 || ftName(dk) || /frei|ausserhalb/.test(musterKlass(m, d, dk))) return;
+      eintraege.push([m, a]);
+    });
+    if(!eintraege.length && !zu && !ftName(dk)) return;
+    zeilen += '<div class="wl"><span class="wlt">'+WTAG[wd]+' '+ttmm(d)+'</span><div>';
+    if(ftName(dk)) zeilen += '<span class="wlf">'+esc(ftName(dk))+'</span>';
+    if(zu) zeilen += '<span class="wlf">Praxis geschlossen</span>';
+    eintraege.forEach(function(x){
+      var t = TY[x[1].typ] || {farbe:'#888', label:x[1].typ};
+      zeilen += '<button type="button" class="wle" onclick="zelleKlick(\''+x[0].id+'\',\''+dk+'\')">'
+        + '<i style="background:'+t.farbe+'"></i><span class="wn">'+esc(x[0].name)+' <span>· '+esc(t.label)
+        + (x[1].halbtag ? ' (½ Tag)' : '')+(x[1].status === 'beantragt' ? ' · <b>beantragt</b>' : '')+'</span></span></button>';
+    });
+    zeilen += '</div></div>';
+  });
+  return '<div class="wochenliste"><div class="ptitel" style="margin-top:0">Wer fehlt diese Woche</div>'
+    + (zeilen || '<p class="muted">Diese Woche sind alle da.</p>') + '</div>';
+}
+/** Kurze Legende: nur die Arten, die in dieser Woche vorkommen. */
+function legendeKurz(arten, offen){
+  var h = '<div class="legend">';
+  S.typen.forEach(function(t){
+    if(arten[t.key]) h += '<span class="lg"><i style="background:'+t.farbe+'"></i>'+esc(t.label)+'</span>';
+  });
+  if(offen) h += '<span class="lg"><i style="background:#fff;border:2px dashed var(--accent);box-sizing:border-box"></i>'
+               + 'gestrichelt = beantragt</span>';
+  h += '<span class="lg"><i style="background:var(--we)"></i>Wochenende</span>'
+    +  '<span class="lg"><i style="background:var(--ft)"></i>Feiertag</span></div>';
   return h;
 }
 
@@ -671,7 +934,8 @@ function heuteStreifen(){
   h += '<span>'+(staff.length - abw.length)+' von '+staff.length+' da</span>';
   abw.forEach(function(x){
     var t = TY[x[1].typ] || {farbe:'#888', label:x[1].typ};
-    h += '<span class="chip"><i style="background:'+t.farbe+'"></i>'+esc(x[0].name)+' · '+esc(t.label)+'</span>';
+    h += '<span class="chip"><i style="background:'+t.farbe+'"></i>'+esc(x[0].name)+' · '+esc(t.label)
+       + (x[1].status === 'beantragt' ? ' (beantragt)' : '')+'</span>';
   });
   if(!abw.length) h += '<span class="chip">niemand abwesend</span>';
   return h + '</div>';
@@ -860,7 +1124,7 @@ function entscheiden(id, status){
 function viewMonat(){
   var staff = aktiveStaff();
   var erster = new Date(JAHR, MONAT, 1), anzahl = new Date(JAHR, MONAT+1, 0).getDate();
-  var h = '<div class="card">';
+  var h = '<div class="card plan-karte">';
   h += '<div class="noprint" style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
      + '<button class="btn small ghost" onclick="monatWechsel(-1)">&#8249; Vorheriger</button>'
      + '<b style="flex:1;text-align:center;font-size:1.05rem">'+MNAME[MONAT]+' '+JAHR+'</b>'
@@ -907,7 +1171,8 @@ function viewMonat(){
   }
   sum += '</tr>';
 
-  h += '<div class="scroll"><table class="plan" data-tage="'+anzahl+'" data-min="26">'
+  // Ab Tablet-Breite duerfen die Felder schmaler werden, damit der ganze Monat ohne Wischen passt
+  h += '<div class="scroll"><table class="plan" data-tage="'+anzahl+'" data-min="'+(window.innerWidth >= 700 ? 20 : 26)+'">'
      + '<thead>'+kopf+'</thead><tbody>'+body+sum+'</tbody></table></div>';
   h += feiertageDesMonats();
   h += legende();
@@ -926,7 +1191,7 @@ function monatWechsel(d){
 // ------------------------------------------------------------------ Ansicht: Jahr
 function viewJahr(){
   var staff = aktiveStaff();
-  var h = '<div class="card"><div class="noprint" style="margin-bottom:12px">'
+  var h = '<div class="card plan-karte"><div class="noprint" style="margin-bottom:12px">'
         + '<b style="font-size:1.05rem">Jahresübersicht '+JAHR+'</b></div>';
   if(!staff.length) return h + '<p class="muted">Noch keine Mitarbeiterinnen angelegt.</p></div>';
 
@@ -955,7 +1220,7 @@ function viewJahr(){
     body += '</tr>';
   });
   var tageImJahr = (new Date(JAHR,1,29).getMonth() === 1) ? 366 : 365;
-  h += '<div class="scroll"><table class="plan" data-tage="'+tageImJahr+'" data-min="11">'
+  h += '<div class="scroll"><table class="plan jahr" data-tage="'+tageImJahr+'" data-min="11">'
      + '<thead>'+monKopf+tagKopf+'</thead><tbody>'+body+'</tbody></table></div>';
   h += legende();
   return h + '</div>';
@@ -966,10 +1231,12 @@ function zelleSchmal(m, datum, klass){
   var inner = '';
   if(a){
     var t = TY[a.typ] || {farbe:'#888', label:a.typ};
-    inner = '<span class="mark'+(a.halbtag?' half':'')+'" style="background:'+t.farbe+';inset:1px;border-radius:2px'
+    inner = '<span class="mark'+(a.halbtag?' half':'')+(a.status === 'beantragt' ? ' offen' : '')
+          + '" style="background:'+t.farbe+';--c:'+t.farbe+';inset:1px;border-radius:2px'
           + (/(^| )(we|ft|frei|ausserhalb)( |$)/.test(klass) ? ';opacity:0.32' : '')+'"></span>';
   }
-  var titel = a ? (TY[a.typ]?TY[a.typ].label:a.typ)+' · '+dmy(a.von)+'–'+dmy(a.bis) : dmy(datum);
+  var titel = a ? (TY[a.typ]?TY[a.typ].label:a.typ)+(a.status === 'beantragt' ? ' (beantragt)' : '')
+                 + ' · '+dmy(a.von)+'–'+dmy(a.bis) : dmy(datum);
   return '<td class="d '+klass+'" style="'+stil+'" title="'+esc(titel)+'" onclick="zelleKlick(\''+m.id+'\',\''+datum+'\')">'+inner+'</td>';
 }
 
@@ -1595,9 +1862,10 @@ function viewEinst(){
    +   '<option value="urlaub"'+(S.mitarbeiter_sicht!=='alle'?' selected':'')+'>Nur Urlaub (empfohlen)</option>'
    +   '<option value="alle"'+(S.mitarbeiter_sicht==='alle'?' selected':'')+'>Alle Arten der Abwesenheit</option>'
    + '</select>'
-   + '<p class="muted">Bei <b>Nur Urlaub</b> sehen Mitarbeiterinnen im Plan ausschließlich genehmigten Urlaub '
-   + 'der Kolleginnen – zur eigenen Planung. Krankheit, Kind krank, Fortbildung, Notizen und Nachweise anderer '
-   + 'bleiben verborgen. Die eigenen Daten sieht jede Person immer vollständig.</p></div></div>'
+   + '<p class="muted">Bei <b>Nur Urlaub</b> sehen Mitarbeiterinnen im Plan ausschließlich den Urlaub '
+   + 'der Kolleginnen – genehmigten und beantragten (gestrichelt), damit sie sich abstimmen können. '
+   + 'Abgelehnte Anträge, Krankheit, Kind krank, Fortbildung, Notizen und Nachweise anderer bleiben verborgen. '
+   + 'Die eigenen Daten sieht jede Person immer vollständig.</p></div></div>'
    + '<div class="row one"><div><label><input type="checkbox" id="e_stb" '+(S.stb_nachweise?'checked':'')
    + ' style="width:auto;margin-right:6px">Die Steuerberatung darf hochgeladene <b>Krankenscheine öffnen</b></label>'
    + '<p class="muted">Standardmäßig aus. Für die Lohnabrechnung und die U1-Erstattung genügen in aller Regel '
@@ -1891,7 +2159,11 @@ function openEintrag(a){
              + '<div><b>'+esc(t0.label)+'</b><span>'+esc(m0.name)+' · '+zeitraum(a.von, a.bis)
              + ' · '+tage(a.tage)+'</span></div></div>';
     if(!eigener){
-      dialog('Eintrag', kopf + '<p class="muted">Eintragungen anderer kann nur die Praxisleitung ändern.</p>', null);
+      dialog('Eintrag', kopf
+        + (a.status === 'beantragt'
+            ? '<div class="fest" style="border-left-style:dashed"><b>Beantragt – noch nicht genehmigt.</b> '
+              + 'Die Praxisleitung entscheidet noch über diesen Antrag.</div>' : '')
+        + '<p class="muted">Eintragungen anderer kann nur die Praxisleitung ändern.</p>', null);
       return;
     }
     // Eigener Eintrag, aber bereits entschieden oder gemeldet: steht fest.
@@ -2413,7 +2685,8 @@ function rasterAnpassen(){
     var frei = box.clientWidth - nameB - 4;
     var breite = Math.floor(frei / tage);
     t.style.setProperty('--cell', Math.max(minB, breite) + 'px');
-    t.style.setProperty('--rowh', window.innerWidth >= 900 ? '38px' : '34px');
+    var rowh = t.getAttribute('data-rowh');
+    t.style.setProperty('--rowh', rowh ? rowh + 'px' : (window.innerWidth >= 900 ? '38px' : '34px'));
     // Rest-Pixel gleichmäßig verteilen, damit rechts nichts frei bleibt
     t.style.width = (breite > minB) ? '100%' : '';
   });

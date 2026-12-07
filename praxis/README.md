@@ -54,7 +54,7 @@ alle Daten bleiben auf dem eigenen Server.
 
 | Reiter | Inhalt |
 |---|---|
-| **Kalender** | Oben der Heute-Streifen (wer ist da, wer fehlt) und offene Anträge. Darunter der Plan, umschaltbar zwischen **Monat** und **Ganzes Jahr**. Auf ein Feld tippen legt einen Eintrag an. |
+| **Kalender** | Oben der Heute-Streifen (wer ist da, wer fehlt) und offene Anträge. Darunter der Plan, umschaltbar zwischen **Woche**, **Monat** und **Jahr**. Auf ein Feld tippen legt einen Eintrag an. |
 | **Urlaub** | Urlaubskonten aller: Anspruch, Übertrag, genommen, geplant, Rest – dazu Krank-, Kind-krank- und Fortbildungstage. |
 | **Auswertung** | Abwesenheiten und Fehlzeiten: **bis heute**, ganzes Jahr, ein Monat oder ein **eigener Zeitraum**. Ganz oben steht je Person „abwesend gesamt", darunter die Aufschlüsselung. Mit CSV-Export. |
 | **Team** | Personen anlegen und ändern; darunter die **Zugänge** zum Anmelden. |
@@ -354,10 +354,13 @@ es geht nichts verloren.
   Kalender, keine Notizen, keine Zugänge, keine Einstellungen, standardmäßig auch
   keine hochgeladenen Krankenscheine. Diese Person muss **nicht** im Team stehen –
   Zugang einfach unter *Team → Zugänge → + Zugang* anlegen und die Rolle wählen.
-* **Rolle „Mitarbeiterin"**: sieht im Plan von den Kolleginnen **nur genehmigten
-  Urlaub** – damit sie ihren eigenen planen kann. Krankheit, Kind krank,
-  Fortbildung, Notizen und Nachweise der anderen bleiben verborgen. Die eigenen
-  Daten sieht sie vollständig.
+* **Rolle „Mitarbeiterin"**: sieht im Plan von den Kolleginnen **nur Urlaub** –
+  genehmigten und auch **beantragten**, damit sich das Team abstimmen kann, bevor
+  die Praxisleitung entscheidet. Beantragter Urlaub ist **gestrichelt** gezeichnet
+  und in der Liste mit „beantragt" beschriftet; abgelehnte oder zurückgezogene
+  Anträge sieht niemand außer der Leitung und der Antragstellerin. Krankheit,
+  Kind krank, Fortbildung, Notizen und Nachweise der anderen bleiben verborgen.
+  Die eigenen Daten sieht sie vollständig.
   * **Urlaub und ähnliche Wünsche** gehen als *Antrag* an die Leitung. Solange er
     offen ist, kann sie ihn ändern oder zurückziehen; **sobald er genehmigt ist,
     nicht mehr** – dann nur noch die Praxisleitung.
@@ -434,9 +437,17 @@ die Vorschau, wenn es für diese Person im gewählten Zeitraum schon etwas gibt.
   der Escape-Taste am Rechner.
 * Optionale Datumsfelder (Eintritt, Austritt, Hinweisdatum) haben einen Knopf
   **Leeren**; im Eintrag setzt **Zurücksetzen** das ganze Formular auf Anfang.
-* Der Monatsplaner passt seine Spaltenbreite an den Bildschirm an: am iPad und am
-  Rechner füllt er die Breite, am Handy bleibt er lesbar und lässt sich seitlich
-  schieben.
+* **Am Handy öffnet der Kalender in der Wochenansicht**: sieben Tage, große Felder,
+  passt ohne seitliches Schieben auf den Bildschirm. **Nach links oder rechts
+  wischen** blättert die Woche, „Zur aktuellen Woche" springt zurück. Darunter steht
+  im Klartext, **wer an welchem Tag fehlt**. Die Woche um Neujahr zeigt beide Jahre
+  richtig, mit Feiertagen.
+* Am Handy steht der Kalender direkt unter dem Heute-Streifen; was zu erledigen ist
+  (Anträge, Krankmeldungen …), fasst eine gelbe Zeile zusammen, die zu den Karten
+  weiter unten springt.
+* Monat und Jahr bleiben jederzeit wählbar. Am iPad – auch hochkant – passt der
+  ganze Monat auf den Bildschirm; am Handy öffnet er mit dem heutigen Tag im Blick.
+* Welche Ansicht Sie gewählt haben, merkt sich jedes Gerät für sich.
 * Über *Teilen → Zum Home-Bildschirm* legen Sie den Kalender wie eine App aufs
   iPad oder Handy; er öffnet dann ohne Browserleiste.
 
@@ -529,6 +540,7 @@ Plan stehen die Feiertage des Monats im Klartext.
 | kleines Dreieck unten rechts | halber Arbeitstag |
 | schraffierte Zeile | vor dem Eintritt bzw. nach dem Austritt |
 | blasse Farbfläche | Eintrag liegt auf einem Tag, der nicht mitzählt |
+| gestrichelter Rahmen | beantragt, noch nicht genehmigt |
 
 Spalten gelten für alle, Muster in einzelnen Zellen gelten nur für diese Person –
 daran sind die beiden Fälle auseinanderzuhalten.
