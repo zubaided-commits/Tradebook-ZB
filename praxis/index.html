@@ -29,9 +29,15 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .top .sub{font-size:0.66rem;opacity:0.8;margin-top:1px}
 .top .spacer{flex:1}
 .yearpick{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.15);border-radius:9px;padding:2px}
-.yearpick button{background:none;border:none;color:#fff;font-size:0.95rem;padding:4px 8px;cursor:pointer;border-radius:7px;font-family:inherit}
+.yearpick button{background:none;border:none;color:#fff;font-size:1.05rem;padding:7px 12px;min-width:38px;min-height:38px;cursor:pointer;border-radius:7px;font-family:inherit}
 .yearpick button:active{background:rgba(255,255,255,0.2)}
 .yearpick span{font-size:0.8rem;font-weight:700;font-variant-numeric:tabular-nums;padding:0 2px}
+/* Sehr schmale Handys (iPhone SE): Kopfzeile darf nicht breiter werden als der Bildschirm */
+@media (max-width:380px){
+  .top{gap:6px;padding-left:10px;padding-right:10px}
+  .yearpick button{min-width:30px;padding:7px 6px}
+  .top .iconbtn{padding:7px 9px;font-size:0.72rem}
+}
 .iconbtn{background:rgba(255,255,255,0.15);border:none;color:#fff;border-radius:9px;padding:7px 10px;font-size:0.75rem;cursor:pointer;font-family:inherit;font-weight:600}
 .tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:40}
 .tab{flex:0 0 auto;padding:14px 20px;font-size:0.92rem;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -99,6 +105,51 @@ table.plan.jahr td.d .mark.offen{border-width:1px}
 tr.sum td{height:24px;font-size:0.58rem;color:var(--mut);text-align:center;font-weight:700;background:#f4f8f5}
 tr.sum td.low{background:#fee2e2;color:var(--bad)}
 .mon-head th{font-size:0.58rem;color:var(--accent);background:#fff;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--line)}
+/* ---- Nachweis-Ansicht (ueber allem, auch ueber einem offenen Dialog) ---- */
+.nv{position:fixed;inset:0;z-index:120;background:#0b1016;display:flex;flex-direction:column}
+.nv-leiste{display:flex;align-items:center;gap:10px;background:#0f1720;color:#fff;
+  padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px))}
+.nv-zurueck{background:#fff;color:var(--ink);border:none;border-radius:10px;padding:10px 16px;min-height:44px;
+  font-weight:700;font-size:0.95rem;font-family:inherit;cursor:pointer}
+.nv-name{flex:1;min-width:0;font-size:0.82rem;opacity:0.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-knopf{color:#fff;border:1px solid rgba(255,255,255,0.45);border-radius:10px;padding:10px 14px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;white-space:nowrap}
+.nv-inhalt{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));overflow:auto}
+.nv-inhalt img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
+.nv-inhalt iframe{width:100%;flex:1;min-height:0;border:none;background:#fff;border-radius:6px}
+.nv-ganz{color:#cfe9da;margin-top:10px;font-size:0.85rem}
+.nv-ohne{color:#fff;text-align:center;line-height:1.8;font-size:0.9rem}
+.nv-ohne a{color:#9fd3b5}
+/* ---- Leiste ueber dem Kalender und Vollbild ---- */
+.planleiste{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.planleiste .btn.small{margin:0}
+.vollbild{position:fixed;inset:0;z-index:90;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px))
+          calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
+.vollbild .planleiste{margin-bottom:8px}
+.vollbild .plan-karte{margin:0;padding:10px 12px}
+.vollbild .wochenliste,.vollbild .hilfe,.vollbild .plan-karte > p.muted{display:none}
+.vb-tipp{font-size:0.74rem;color:var(--mut);white-space:nowrap}
+body.vb-offen{overflow:hidden}
+@media (max-height:520px){
+  .vollbild{padding:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-right,0px))
+                   calc(4px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px))}
+  .vollbild .legend,.vollbild .ftzeile{display:none}
+  .vollbild .planleiste{margin-bottom:4px;gap:6px}
+  .vollbild .seg button{padding:5px 12px;font-size:0.8rem}
+  .vollbild .planleiste .btn.small{padding:6px 11px}
+  .vollbild .plan-karte{padding:5px 6px;border-radius:10px}
+  .vollbild .plan-karte > div:first-child{margin-bottom:5px !important}
+  .vollbild .plan-karte .btn.small{padding:5px 10px}
+  .vollbild .plan-karte b{font-size:0.92rem !important}
+  .vollbild .wochenkopf{margin-bottom:5px}
+  .vollbild table.plan{--namew:118px}
+  .vollbild table.plan thead th{padding:2px 0}
+  .vollbild table.plan tbody th.nm{white-space:nowrap;padding:3px 7px;font-size:0.72rem}
+  .vollbild table.plan.woche thead th .tz{font-size:0.8rem}
+  .vollbild tr.sum td{height:20px}
+}
 /* ---- Wochenansicht ---- */
 .wochenkopf{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .wochenkopf .btn{margin:0;min-width:46px;font-size:1.05rem;padding:7px 12px}
@@ -526,7 +577,8 @@ function render(){
   h += '<div class="top">'
      +   '<div><h1>'+esc(S.praxis)+'</h1><div class="sub">Abwesenheiten &amp; Urlaubskonto</div></div>'
      +   '<div class="spacer"></div>'
-     +   '<div class="yearpick"><button onclick="jahrWechsel(-1)">&#8249;</button><span>'+JAHR+'</span><button onclick="jahrWechsel(1)">&#8250;</button></div>'
+     +   '<div class="yearpick"><button onclick="jahrWechsel(-1)" aria-label="Vorheriges Jahr">&#8249;</button><span>'+JAHR+'</span>'
+     +   '<button onclick="jahrWechsel(1)" aria-label="Nächstes Jahr">&#8250;</button></div>'
      +   '<button class="iconbtn" onclick="logout()">Abmelden</button>'
      + '</div>';
   var tabs = S.steuerberater
@@ -556,6 +608,7 @@ function render(){
   }
   h += '</div>';
   el('root').innerHTML = h;
+  document.body.classList.toggle('vb-offen', VOLLBILD && VIEW === 'plan');
   rasterAnpassen();
   heuteInSicht();
   wischenFuerWoche();
@@ -590,7 +643,11 @@ function wischenFuerWoche(){
     if(Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) wocheWechsel(dx < 0 ? 1 : -1);
   }, {passive:true});
 }
-function setView(v){ VIEW = v; MSG = null; render(); window.scrollTo(0,0); }
+function setView(v){
+  if(VOLLBILD && v !== 'plan'){ VOLLBILD = false; ebeneWeg('vollbild'); var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if(vollbildElement() && ex){ try { var pr = ex.call(document); if(pr && pr.catch) pr.catch(function(){}); } catch(e){} } }
+  VIEW = v; MSG = null; render(); window.scrollTo(0,0);
+}
 
 /**
  * Warnt, wenn api.php und index.html nicht denselben Stand haben. Das passiert,
@@ -752,15 +809,23 @@ function viewPlan(){
   var handy = istHandy();
   if(!handy) h += karten;
   else if(karten) h += aufgabenZeile();
-  h += '<div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px" class="noprint">'
+  var leiste = '<div class="planleiste noprint">'
      + '<div class="seg">'
      +   '<button class="'+(PLANART==='woche'?'on':'')+'" onclick="setPlanart(\'woche\')">Woche</button>'
      +   '<button class="'+(PLANART==='monat'?'on':'')+'" onclick="setPlanart(\'monat\')">Monat</button>'
      +   '<button class="'+(PLANART==='jahr'?'on':'')+'" onclick="setPlanart(\'jahr\')">Jahr</button>'
      + '</div>'
      + '<div style="flex:1"></div>'
-     + '<button class="btn small ghost" onclick="window.print()">Drucken</button></div>';
-  h += (PLANART === 'woche') ? viewWoche() : (PLANART === 'monat' ? viewMonat() : viewJahr());
+     + (VOLLBILD
+        ? ((istHandy() && window.innerHeight > window.innerWidth)
+            ? '<span class="vb-tipp">&#8635; quer drehen für mehr Platz</span>' : '')
+          + '<button class="btn small" onclick="vollbildAus(false)">&#10005; Schließen</button>'
+        : '<button class="btn small ghost" onclick="window.print()">Drucken</button>'
+          + '<button class="btn small ghost" onclick="vollbildAn()" title="Kalender groß auf dem ganzen Bildschirm">'
+          + '&#10530; Vollbild</button>')
+     + '</div>';
+  var plan = (PLANART === 'woche') ? viewWoche() : (PLANART === 'monat' ? viewMonat() : viewJahr());
+  h += VOLLBILD ? '<div class="vollbild" id="vollbild">' + leiste + plan + '</div>' : leiste + plan;
   if(handy && karten) h += '<div id="aufgaben">'+karten+'</div>';
   return h;
 }
@@ -777,6 +842,46 @@ function aufgabenZeile(){
   return '<button type="button" class="aufgaben noprint" onclick="el(\'aufgaben\').scrollIntoView({behavior:\'smooth\'})">'
     + '<span>Zu erledigen: '+teile.join(' · ')+'</span><i>ansehen ↓</i></button>';
 }
+
+// ------------------------------------------------------------------ Vollbild
+// Wie bei einem Boersenchart: der Kalender fuellt den ganzen Bildschirm. Wo der Browser es
+// erlaubt (Rechner, iPad, Android), verschwinden auch Adressleiste und Tableiste; am iPhone
+// erledigt das die Ebene selbst. Quer gehalten nutzt der Plan die ganze Breite.
+var VOLLBILD = false;
+function vollbildElement(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function vollbildAn(){
+  if(VOLLBILD) return;
+  VOLLBILD = true;
+  ebeneAuf('vollbild', function(){ vollbildAus(true); });
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen;
+  if(req && !vollbildElement()){
+    try {
+      var pr = req.call(de);
+      if(pr && pr.then) pr.then(querLegen, function(){}); else querLegen();
+    } catch(e){}
+  }
+  render();
+}
+/** ausVerlauf: von der Zurueck-Geste ausgeloest - dann ist der Verlaufseintrag schon weg. */
+function vollbildAus(ausVerlauf){
+  if(!VOLLBILD) return;
+  VOLLBILD = false;
+  if(!ausVerlauf) ebeneWeg('vollbild');
+  try { if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+  if(vollbildElement()){
+    var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    try { var pr = ex && ex.call(document); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+  }
+  render();
+}
+/** Wo moeglich (Android) das Querformat festhalten - iPhone und iPad lassen das nicht zu. */
+function querLegen(){
+  try { if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); } catch(e){}
+}
+/** Browser-Vollbild mit Esc oder Wischgeste verlassen: unser Vollbild endet mit. */
+function vollbildGeaendert(){ if(VOLLBILD && !vollbildElement()) vollbildAus(false); }
+document.addEventListener('fullscreenchange', vollbildGeaendert);
+document.addEventListener('webkitfullscreenchange', vollbildGeaendert);
 
 // ------------------------------------------------------------------ Ansicht: Woche
 var WOCHE = '';           // Montag der angezeigten Woche (JJJJ-MM-TT)
@@ -1172,7 +1277,7 @@ function viewMonat(){
   sum += '</tr>';
 
   // Ab Tablet-Breite duerfen die Felder schmaler werden, damit der ganze Monat ohne Wischen passt
-  h += '<div class="scroll"><table class="plan" data-tage="'+anzahl+'" data-min="'+(window.innerWidth >= 700 ? 20 : 26)+'">'
+  h += '<div class="scroll"><table class="plan" data-tage="'+anzahl+'" data-min="'+(VOLLBILD && window.innerWidth >= 600 ? 18 : (window.innerWidth >= 700 ? 20 : 26))+'">'
      + '<thead>'+kopf+'</thead><tbody>'+body+sum+'</tbody></table></div>';
   h += feiertageDesMonats();
   h += legende();
@@ -1191,8 +1296,11 @@ function monatWechsel(d){
 // ------------------------------------------------------------------ Ansicht: Jahr
 function viewJahr(){
   var staff = aktiveStaff();
-  var h = '<div class="card plan-karte"><div class="noprint" style="margin-bottom:12px">'
-        + '<b style="font-size:1.05rem">Jahresübersicht '+JAHR+'</b></div>';
+  var h = '<div class="card plan-karte">'
+        + '<div class="noprint" style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
+        + '<button class="btn small ghost" style="margin:0" onclick="jahrWechsel(-1)">&#8249; '+(JAHR-1)+'</button>'
+        + '<b style="flex:1;text-align:center;font-size:1.05rem">Jahresübersicht '+JAHR+'</b>'
+        + '<button class="btn small ghost" style="margin:0" onclick="jahrWechsel(1)">'+(JAHR+1)+' &#8250;</button></div>';
   if(!staff.length) return h + '<p class="muted">Noch keine Mitarbeiterinnen angelegt.</p></div>';
 
   var monKopf = '<tr class="mon-head"><th class="nm"></th>', tagKopf = '<tr><th class="nm">Mitarbeiter</th>';
@@ -1736,8 +1844,8 @@ function personKarte(z, einzeln){
         + '<span class="muted">'+num(pz.arbeitstage)+' AT · '+pz.kalendertage+' KT · '
         + (pz.nachweis ? 'Nachweis liegt vor' : 'kein Nachweis hinterlegt')+'</span></div>'
         + (pz.dateien||[]).map(function(f){
-            return '<a class="btn small ghost" style="text-decoration:none" target="_blank" rel="noopener" '
-                 + 'href="api.php?a=datei&id='+esc(f.id)+'">Nachweis öffnen</a>'; }).join('')
+            return '<button type="button" class="btn small ghost" data-id="'+esc(f.id)+'" data-name="'+esc(f.name)+'" '
+                 + 'onclick="nachweisZeigen(this.dataset.id, this.dataset.name)">Nachweis öffnen</button>'; }).join('')
         + '</div>';
     });
   }
@@ -2318,7 +2426,8 @@ function nachweisBereich(a, typ, istL){
   liste.forEach(function(f){
     var endung = (f.dateiname.split('.').pop() || '').toUpperCase().substr(0,4);
     h += '<div class="datei"><span class="ic">'+esc(endung||'DAT')+'</span>'
-      + '<div class="n"><a href="api.php?a=datei&id='+esc(f.id)+'" target="_blank" rel="noopener">'
+      + '<div class="n"><a href="api.php?a=datei&id='+esc(f.id)+'" data-id="'+esc(f.id)+'" data-name="'+esc(f.dateiname)+'" '
+      +   'onclick="nachweisZeigen(this.dataset.id, this.dataset.name);return false;">'
       +   esc(f.dateiname)+'</a>'
       + '<span>'+esc(f.art_label)+' · '+mb(f.groesse)+' · '+esc(dmy((f.hochgeladen_am||'').substr(0,10)))+'</span></div>'
       + '<a class="btn small ghost" href="api.php?a=datei&id='+esc(f.id)+'&download=1" '
@@ -2674,6 +2783,81 @@ function wischenAktivieren(blatt){
   });
 }
 
+// ------------------------------------------------------------------ Nachweis ansehen
+/**
+ * Nachweis innerhalb der Anwendung zeigen: oben immer "Zurueck", die Zurueck-Geste
+ * schliesst ebenfalls. Vorher oeffnete das Foto ein eigenes Fenster ohne Weg zurueck.
+ */
+function nachweisZeigen(id, name){
+  if(el('nv')) nachweisZu();
+  name = name || 'Nachweis';
+  var url = 'api.php?a=datei&id='+encodeURIComponent(id);
+  var bild = /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(name);
+  var pdf = /\.pdf$/i.test(name);
+  var d = document.createElement('div');
+  d.className = 'nv'; d.id = 'nv';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Nachweis');
+  d.innerHTML = '<div class="nv-leiste">'
+    + '<button type="button" class="nv-zurueck" onclick="nachweisZu()">&#8249; Zurück</button>'
+    + '<span class="nv-name">'+esc(name)+'</span>'
+    + '<a class="nv-knopf" href="'+url+'&amp;download=1">Speichern</a></div>'
+    + '<div class="nv-inhalt">'
+    + (bild ? '<img src="'+url+'" alt="'+esc(name)+'" onerror="nachweisOhneVorschau()">'
+       : pdf ? '<iframe src="'+url+'" title="'+esc(name)+'"></iframe>'
+             + '<a class="nv-ganz" href="'+url+'" target="_blank" rel="noopener">PDF in eigenem Fenster öffnen</a>'
+       : '<div class="nv-ohne">Für diese Datei gibt es keine Vorschau.<br>'
+         + '<a href="'+url+'&amp;download=1">Datei speichern</a></div>')
+    + '</div>';
+  // Tipp neben das Bild schliesst ebenfalls
+  d.addEventListener('click', function(e){ if(e.target === d || e.target.className === 'nv-inhalt') nachweisZu(); });
+  document.body.appendChild(d);
+  ebeneAuf('nachweis', function(){ nachweisZu(true); });
+}
+function nachweisZu(ausVerlauf){
+  var d = el('nv');
+  if(!d) return;
+  d.remove();
+  if(!ausVerlauf) ebeneWeg('nachweis');
+}
+/** Foto laesst sich hier nicht anzeigen (etwa ein HEIC-Foto am Windows-Rechner). */
+function nachweisOhneVorschau(){
+  var box = document.querySelector('#nv .nv-inhalt');
+  var knopf = document.querySelector('#nv .nv-knopf');
+  if(box) box.innerHTML = '<div class="nv-ohne">Dieses Foto kann der Browser nicht anzeigen.<br>'
+    + (knopf ? '<a href="'+knopf.getAttribute('href')+'">Datei speichern</a> und mit der Foto-App öffnen.' : '')+'</div>';
+}
+
+// ------------------------------------------------------------------ Zurueck-Geste
+// Vollbild und Nachweis-Ansicht legen einen Eintrag im Browserverlauf an. Die Zurueck-Geste
+// (vom linken Rand wischen, Zurueck-Taste) schliesst dann die Ansicht, statt die Anwendung
+// zu verlassen.
+var EBENEN = [], POP_IGNORIEREN = 0;
+function ebeneAuf(name, zu){
+  EBENEN.push({name:name, zu:zu});
+  try { history.pushState({praxisEbene:name}, ''); } catch(e){}
+}
+/** Per Knopf geschlossen: den eigenen Verlaufseintrag wieder entfernen. */
+function ebeneWeg(name){
+  for(var i = EBENEN.length - 1; i >= 0; i--){
+    if(EBENEN[i].name !== name) continue;
+    EBENEN.splice(i, 1);
+    POP_IGNORIEREN++;
+    try { history.back(); } catch(e){ POP_IGNORIEREN--; }
+    return;
+  }
+}
+window.addEventListener('popstate', function(){
+  if(POP_IGNORIEREN > 0){ POP_IGNORIEREN--; return; }
+  var e = EBENEN.pop();
+  if(e) e.zu();
+});
+// Escape: zuerst die Nachweis-Ansicht, dann das Vollbild - ein offener Dialog hat Vorrang
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape') return;
+  if(el('nv')){ nachweisZu(); e.stopImmediatePropagation(); return; }
+  if(VOLLBILD && !el('ov')) vollbildAus(false);
+});
+
 /** Spaltenbreite des Planers an die Bildschirmbreite anpassen. */
 function rasterAnpassen(){
   Array.prototype.forEach.call(document.querySelectorAll('.scroll table.plan'), function(t){
@@ -2687,11 +2871,28 @@ function rasterAnpassen(){
     t.style.setProperty('--cell', Math.max(minB, breite) + 'px');
     var rowh = t.getAttribute('data-rowh');
     t.style.setProperty('--rowh', rowh ? rowh + 'px' : (window.innerWidth >= 900 ? '38px' : '34px'));
+    if(t.closest('.vollbild')){
+      var zeilen = Math.max(1, t.tBodies[0].rows.length - (t.querySelector('tr.sum') ? 1 : 0));
+      var kopfH = t.tHead ? t.tHead.offsetHeight : 30;
+      var frei = window.innerHeight - t.getBoundingClientRect().top - kopfH - 26 - 14;
+      var hoehe = Math.floor(frei / zeilen);
+      t.style.setProperty('--rowh', Math.max(26, Math.min(hoehe, 96)) + 'px');
+    }
     // Rest-Pixel gleichmäßig verteilen, damit rechts nichts frei bleibt
     t.style.width = (breite > minB) ? '100%' : '';
   });
 }
-window.addEventListener('resize', function(){ clearTimeout(window._rt); window._rt = setTimeout(rasterAnpassen, 120); });
+var LETZTE_BREITE = window.innerWidth;
+window.addEventListener('resize', function(){
+  clearTimeout(window._rt);
+  window._rt = setTimeout(function(){
+    // Breite geaendert (gedreht, Vollbild): Kalender neu aufbauen, damit Feldgroessen passen.
+    // Nur die Hoehe (Tastatur, Adressleiste): nichts neu aufbauen.
+    if(S && S.angemeldet && VIEW === 'plan' && window.innerWidth !== LETZTE_BREITE){
+      LETZTE_BREITE = window.innerWidth; render();
+    } else { LETZTE_BREITE = window.innerWidth; rasterAnpassen(); }
+  }, 140);
+});
 window.addEventListener('orientationchange', function(){ setTimeout(rasterAnpassen, 250); });
 
 load();

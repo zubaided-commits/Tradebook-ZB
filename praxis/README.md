@@ -448,6 +448,17 @@ die Vorschau, wenn es für diese Person im gewählten Zeitraum schon etwas gibt.
 * Monat und Jahr bleiben jederzeit wählbar. Am iPad – auch hochkant – passt der
   ganze Monat auf den Bildschirm; am Handy öffnet er mit dem heutigen Tag im Blick.
 * Welche Ansicht Sie gewählt haben, merkt sich jedes Gerät für sich.
+* **Vollbild** (Knopf über dem Kalender): der Plan füllt den ganzen Bildschirm, die
+  Zeilen strecken sich auf die volle Höhe – wie ein Börsenchart. Am besten quer
+  halten: am iPhone passt so der ganze Monat ohne Zoomen. Am Rechner, iPad und
+  Android verschwinden auch Adress- und Tableiste. Woche, Monat und Jahr lassen sich
+  im Vollbild umschalten und blättern; ein Tipp auf einen Tag öffnet den Eintrag
+  darüber. Schließen über **✕ Schließen**, die Zurück-Geste oder Esc.
+* Die **Jahresansicht** hat eigene Pfeile zum Vor- und Folgejahr; die Pfeile oben
+  in der grünen Leiste sind größer zum Antippen.
+* **Nachweise** (Krankenschein-Foto, PDF) öffnen innerhalb der Anwendung, mit einem
+  großen **Zurück**-Knopf oben und **Speichern** daneben. Die Zurück-Geste am iPhone
+  schließt die Ansicht ebenfalls – man landet wieder im Eintrag, nicht außerhalb.
 * Über *Teilen → Zum Home-Bildschirm* legen Sie den Kalender wie eine App aufs
   iPad oder Handy; er öffnet dann ohne Browserleiste.
 
